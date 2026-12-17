@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pastel Chrono — Date Math &amp; World Clocks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-backdrop" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Pastel Chrono</h1>
+          <p class="brand-subtitle">Date math calculators &amp; global time explorer</p>
+        </div>
+      </div>
+
+      <nav class="top-nav" aria-label="Primary sections">
+        <a href="#date-math-section" class="nav-pill">Date Math</a>
+        <a href="#world-clock-section" class="nav-pill">World Clocks</a>
+        <a href="#pinned-panel" class="nav-pill nav-pill-pins">
+          <span>Pinned</span>
+          <span class="badge-count" id="header-pin-count">0</span>
+        </a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="btn-soft theme-toggle-btn" id="btn-theme-toggle" aria-pressed="false" title="Toggle dark mode">
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+
+        <div class="segmented-control" role="group" aria-label="Time format">
+          <button type="button" class="seg-btn active" id="btn-format-12h" data-format="12h">12h</button>
+          <button type="button" class="seg-btn" id="btn-format-24h" data-format="24h">24h</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-layout">
+    <div class="workspace-col">
+      <!-- DATE MATH SECTION -->
+      <section id="date-math-section" class="section-block" aria-labelledby="date-math-heading">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Precision Calendars</span>
+            <h2 id="date-math-heading" class="section-title">Date Math Calculators</h2>
+          </div>
+          <p class="section-desc">Measure exact intervals across customizable units or shift any date forward and backward.</p>
+        </div>
+
+        <div class="calculators-grid">
+          <!-- CARD 1: DATE DIFFERENCE -->
+          <article class="card card-lavender" aria-labelledby="diff-card-title">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="card-icon icon-lavender" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="4"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </span>
+                <div>
+                  <h3 id="diff-card-title" class="card-title">Date Difference</h3>
+                  <p class="card-subtitle">Select units to break down elapsed time</p>
+                </div>
+              </div>
+              <button type="button" class="btn-soft btn-swap" id="diff-swap-btn" title="Swap start and end dates" aria-label="Swap start and end dates">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9"></polyline>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+                <span>Swap</span>
+              </button>
+            </div>
+
+            <div class="date-inputs-row">
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="diff-start-input" class="field-label">Start Date &amp; Time</label>
+                  <button type="button" class="btn-tiny" id="diff-start-now">Now</button>
+                </div>
+                <input type="datetime-local" id="diff-start-input" class="input-field" step="1" />
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="diff-end-input" class="field-label">End Date &amp; Time</label>
+                  <button type="button" class="btn-tiny" id="diff-end-now">Now</button>
+                </div>
+                <input type="datetime-local" id="diff-end-input" class="input-field" step="1" />
+              </div>
+            </div>
+
+            <div class="units-selector-block">
+              <div class="units-header-row">
+                <span class="field-label">Desired Output Units</span>
+                <div class="preset-mini-links">
+                  <button type="button" class="btn-link" data-diff-preset="all">All</button>
+                  <button type="button" class="btn-link" data-diff-preset="date">Date only</button>
+                  <button type="button" class="btn-link" data-diff-preset="time">Time only</button>
+                </div>
+              </div>
+              <div class="unit-pills" id="diff-unit-pills" role="group" aria-label="Select difference units">
+                <button type="button" class="unit-pill active" data-unit="years" aria-pressed="true">Years</button>
+                <button type="button" class="unit-pill active" data-unit="months" aria-pressed="true">Months</button>
+                <button type="button" class="unit-pill active" data-unit="days" aria-pressed="true">Days</button>
+                <button type="button" class="unit-pill active" data-unit="hours" aria-pressed="true">Hours</button>
+                <button type="button" class="unit-pill active" data-unit="minutes" aria-pressed="true">Minutes</button>
+                <button type="button" class="unit-pill active" data-unit="seconds" aria-pressed="true">Seconds</button>
+              </div>
+            </div>
+
+            <div class="result-box result-lavender" id="diff-result-box" aria-live="polite">
+              <div class="result-top-row">
+                <span class="result-badge" id="diff-direction-badge">Forward span</span>
+                <span class="result-note" id="diff-remainder-note"></span>
+              </div>
+              <div class="diff-breakdown-grid" id="diff-breakdown-grid"></div>
+              <div class="diff-totals-strip" id="diff-totals-strip"></div>
+            </div>
+
+            <div class="card-footer-actions">
+              <input type="text" id="diff-pin-label" class="input-field input-label-inline" placeholder="Label (e.g. Launch)" maxlength="60" aria-label="Optional label for pinned date difference" />
+              <div class="action-btn-group">
+                <button type="button" class="btn-soft" id="diff-copy-btn">Copy</button>
+                <button type="button" class="btn-primary btn-lavender" id="diff-pin-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 17v5"></path>
+                    <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+                  </svg>
+                  <span>Pin Result</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: ADD / SUBTRACT TIME -->
+          <article class="card card-peach" aria-labelledby="shift-card-title">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="card-icon icon-peach" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v8"></path>
+                    <path d="M8 12h8"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h3 id="shift-card-title" class="card-title">Add / Subtract Time</h3>
+                  <p class="card-subtitle">Shift a date by any combination of units</p>
+                </div>
+              </div>
+
+              <div class="segmented-control segmented-peach" role="group" aria-label="Operation">
+                <button type="button" class="seg-btn active" id="shift-op-add" data-op="add">+ Add</button>
+                <button type="button" class="seg-btn" id="shift-op-sub" data-op="subtract">− Subtract</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="shift-base-input" class="field-label">Starting Date &amp; Time</label>
+                <button type="button" class="btn-tiny" id="shift-base-now">Now</button>
+              </div>
+              <input type="datetime-local" id="shift-base-input" class="input-field" step="1" />
+            </div>
+
+            <div class="shift-units-grid">
+              <label class="unit-input-card">
+                <span class="unit-input-label">Years</span>
+                <input type="number" id="shift-years" class="unit-num-input" min="0" max="9999" value="0" />
+              </label>
+              <label class="unit-input-card">
+                <span class="unit-input-label">Months</span>
+                <input type="number" id="shift-months" class="unit-num-input" min="0" max="9999" value="0" />
+              </label>
+              <label class="unit-input-card">
+                <span class="unit-input-label">Days</span>
+                <input type="number" id="shift-days" class="unit-num-input" min="0" max="99999" value="14" />
+              </label>
+              <label class="unit-input-card">
+                <span class="unit-input-label">Hours</span>
+                <input type="number" id="shift-hours" class="unit-num-input" min="0" max="99999" value="0" />
+              </label>
+              <label class="unit-input-card">
+                <span class="unit-input-label">Minutes</span>
+                <input type="number" id="shift-minutes" class="unit-num-input" min="0" max="999999" value="0" />
+              </label>
+              <label class="unit-input-card">
+                <span class="unit-input-label">Seconds</span>
+                <input type="number" id="shift-seconds" class="unit-num-input" min="0" max="9999999" value="0" />
+              </label>
+            </div>
+
+            <div class="quick-chips-row" aria-label="Quick duration presets">
+              <button type="button" class="chip-btn" data-quick-shift="days:1">+1 Day</button>
+              <button type="button" class="chip-btn" data-quick-shift="days:7">+1 Week</button>
+              <button type="button" class="chip-btn" data-quick-shift="months:1">+1 Month</button>
+              <button type="button" class="chip-btn" data-quick-shift="years:1">+1 Year</button>
+              <button type="button" class="chip-btn chip-reset" id="shift-reset-btn">Reset</button>
+            </div>
+
+            <div class="result-box result-peach" id="shift-result-box" aria-live="polite">
+              <div class="result-top-row">
+                <span class="result-badge badge-peach" id="shift-summary-badge">Added 14 days</span>
+                <span class="result-note" id="shift-relative-note"></span>
+              </div>
+              <div class="shift-result-main" id="shift-result-main">—</div>
+              <div class="shift-result-sub" id="shift-result-sub">—</div>
+            </div>
+
+            <div class="card-footer-actions">
+              <input type="text" id="shift-pin-label" class="input-field input-label-inline" placeholder="Label (e.g. Renewal)" maxlength="60" aria-label="Optional label for pinned shifted date" />
+              <div class="action-btn-group">
+                <button type="button" class="btn-soft" id="shift-copy-btn">Copy</button>
+                <button type="button" class="btn-primary btn-peach" id="shift-pin-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 17v5"></path>
+                    <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+                  </svg>
+                  <span>Pin Result</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- WORLD CLOCK SECTION -->
+      <section id="world-clock-section" class="section-block" aria-labelledby="world-clock-heading">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Global Timezones</span>
+            <h2 id="world-clock-heading" class="section-title">World Clocks</h2>
+          </div>
+          <p class="section-desc">Track live local times or preview any future date and time across major cities with automatic DST.</p>
+        </div>
+
+        <div class="card card-mint world-controls-card">
+          <div class="world-toolbar">
+            <div class="world-mode-group">
+              <div class="segmented-control segmented-mint" role="group" aria-label="World clock time mode">
+                <button type="button" class="seg-btn active" id="wc-mode-live" data-mode="live">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  Live Now
+                </button>
+                <button type="button" class="seg-btn" id="wc-mode-future" data-mode="future">Future / Custom Time</button>
+              </div>
+              <span class="wc-status-pill" id="wc-status-pill">Live ticking</span>
+            </div>
+
+            <div class="world-actions-group">
+              <div class="city-picker-wrap">
+                <label for="wc-city-select" class="sr-only">Add UN country city or IANA timezone</label>
+                <select id="wc-city-select" class="input-field city-select">
+                  <option value="">+ Add UN city or IANA timezone...</option>
+                </select>
+              </div>
+              <button type="button" class="btn-primary btn-mint" id="wc-pin-snapshot-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 17v5"></path>
+                  <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+                </svg>
+                <span>Pin Snapshot</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="future-controls-drawer hidden" id="wc-future-drawer">
+            <div class="future-inputs-row">
+              <div class="field-group">
+                <label for="wc-future-input" class="field-label">Target Date &amp; Time</label>
+                <input type="datetime-local" id="wc-future-input" class="input-field" step="1" />
+              </div>
+
+              <div class="field-group">
+                <label for="wc-ref-tz-select" class="field-label">Reference Timezone</label>
+                <select id="wc-ref-tz-select" class="input-field"></select>
+              </div>
+            </div>
+
+            <div class="future-quick-row">
+              <span class="field-label">Quick jump:</span>
+              <button type="button" class="chip-btn" data-wc-jump="hours:3">+3 Hours</button>
+              <button type="button" class="chip-btn" data-wc-jump="days:1">+1 Day</button>
+              <button type="button" class="chip-btn" data-wc-jump="days:7">+1 Week</button>
+              <button type="button" class="chip-btn" data-wc-jump="months:1">+1 Month</button>
+              <button type="button" class="chip-btn" data-wc-jump="months:6">+6 Months</button>
+              <button type="button" class="chip-btn chip-reset" id="wc-back-live-btn">Back to Live</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="world-grid" id="world-clocks-grid" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <!-- PINNED RESULTS SIDEBAR -->
+    <aside id="pinned-panel" class="pinned-sidebar" aria-labelledby="pinned-heading">
+      <div class="card card-sky pinned-card-shell">
+        <div class="pinned-header">
+          <div class="card-title-group">
+            <span class="card-icon icon-sky" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 17v5"></path>
+                <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+              </svg>
+            </span>
+            <div>
+              <h2 id="pinned-heading" class="card-title">Pinned Results</h2>
+              <p class="card-subtitle">Saved automatically in your browser</p>
+            </div>
+          </div>
+
+          <button type="button" class="btn-tiny btn-danger-soft hidden" id="pins-clear-btn">Clear all</button>
+        </div>
+
+        <div class="pin-filter-pills" id="pin-filter-pills" role="group" aria-label="Filter pinned results">
+          <button type="button" class="filter-pill active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="diff">Date Diff</button>
+          <button type="button" class="filter-pill" data-filter="shift">Date Shift</button>
+          <button type="button" class="filter-pill" data-filter="clock">World Clock</button>
+        </div>
+
+        <div class="pinned-list" id="pinned-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/dateMath.js"></script>
+  <script src="js/unCitiesData.js"></script>
+  <script src="js/worldClock.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
